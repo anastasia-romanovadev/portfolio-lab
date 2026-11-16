@@ -1,10 +1,7 @@
-import './App.css'
+import { HomePage } from "./pages/home/HomePage";
 
 function App() {
-
-  return (
-     <div>my profile app</div>
-  )
+  return <HomePage />;
 }
 
-export default App
+export default App;

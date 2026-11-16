@@ -1,0 +1,80 @@
+﻿.profile-content {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    color: var(--muted);
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  .profile-lead {
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  .profile-meta {
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .profile-role {
+    font-size: 0.9rem;
+  }
+
+  .profile-heading {
+    margin: 2rem 0 1rem;
+    font-size: 1.3rem;
+  }
+}
+
+.profile-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.profile-content .skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+}
