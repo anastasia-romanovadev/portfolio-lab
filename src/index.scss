@@ -176,3 +176,8 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+// Route headings receive focus for announcements, not as interactive controls.
+main h1[tabindex="-1"]:focus {
+  outline: none;
+}

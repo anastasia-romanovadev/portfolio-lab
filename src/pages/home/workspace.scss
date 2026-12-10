@@ -1,0 +1,271 @@
+.workspace {
+  min-width: 0;
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.workspace-caption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 0 12px;
+
+  > span:last-child {
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+}
+
+.desktop-icons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 12px;
+  padding: 40px 0 30px;
+}
+
+.desktop-item {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.desktop-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.desktop-item {
+  &:hover .desktop-label {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  &:hover .desktop-art {
+    transform: translateY(-5px) rotate(0deg);
+  }
+}
+
+.desktop-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 76px;
+  width: 84px;
+  transition: transform 0.2s ease;
+
+  > svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.folder-art {
+  height: 64px;
+  margin-top: 12px;
+  width: 88px;
+  background: var(--detail);
+  color: var(--bg);
+  border-radius: 4px 9px 9px 9px;
+  transform: rotate(-7deg);
+  box-shadow: 0 7px 12px var(--shadow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    height: 13px;
+    width: 39px;
+    top: -10px;
+    left: 0;
+    border-radius: 6px 9px 0 0;
+    background: var(--detail);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 7px 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  svg {
+    color: var(--text);
+    opacity: 0.75;
+    width: 29px;
+    height: 29px;
+  }
+}
+
+.item-experience {
+  padding-top: 24px;
+
+  .folder-art {
+    transform: rotate(6deg);
+    background: var(--teal);
+  }
+
+  .folder-art::before {
+    background: var(--teal);
+  }
+
+  .folder-art svg {
+    color: var(--on-accent);
+  }
+}
+
+.item-achievements {
+  padding-top: 2px;
+}
+
+.symbol-achievements {
+  color: var(--detail);
+  transform: rotate(9deg);
+
+  svg {
+    fill: var(--detail);
+    width: 69px;
+    height: 69px;
+    stroke: var(--text);
+    stroke-width: 0.7;
+  }
+}
+
+.item-about {
+  padding-top: 12px;
+}
+
+.symbol-about {
+  width: 66px;
+  height: 76px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  color: var(--accent);
+  transform: rotate(-8deg);
+  box-shadow: 0 5px 12px var(--shadow);
+}
+
+.item-skills {
+  padding-top: 20px;
+
+  .folder-art {
+    transform: rotate(4deg);
+  }
+}
+
+.symbol-contacts {
+  color: var(--accent);
+  transform: rotate(-10deg);
+
+  svg {
+    width: 70px;
+    height: 70px;
+    fill: var(--surface);
+    stroke-width: 0.85;
+  }
+}
+
+.symbol-games {
+  color: var(--accent);
+  transform: rotate(-9deg);
+
+  svg {
+    width: 72px;
+    height: 72px;
+    fill: var(--accent-soft);
+    stroke-width: 1.1;
+  }
+}
+
+.item-settings {
+  padding-top: 22px;
+}
+
+.symbol-settings {
+  width: 66px;
+  height: 66px;
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  color: var(--accent);
+  transform: rotate(8deg);
+  box-shadow: 0 5px 12px var(--shadow);
+}
+
+.symbol-resume {
+  color: var(--accent);
+  transform: rotate(7deg);
+
+  svg {
+    height: 70px;
+    width: 62px;
+    fill: var(--surface);
+    stroke-width: 0.8;
+  }
+}
+
+.workspace-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.72rem;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 959px) {
+  .workspace {
+    width: min(100%, 600px);
+    justify-self: center;
+  }
+
+  .workspace-caption {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .desktop-icons {
+    gap: 24px 12px;
+  }
+}
+
+@media (max-width: 599px) {
+  .desktop-icons {
+    gap: 18px 4px;
+    padding-top: 28px;
+  }
+
+  .desktop-item {
+    gap: 9px;
+  }
+
+  .desktop-label {
+    font-size: 0.68rem;
+    padding: 3px 1px;
+  }
+
+  .folder-art {
+    width: 70px;
+    height: 54px;
+    margin-top: 22px;
+  }
+
+  .symbol-art {
+    scale: 0.9;
+  }
+}
+
+a.desktop-item {
+  text-decoration: none;
+}

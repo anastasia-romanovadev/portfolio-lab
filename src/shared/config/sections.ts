@@ -1,6 +1,14 @@
-import type { IconName } from "../../shared/ui/Icon";
-
-export type SectionId = Exclude<IconName, "arrow" | "close" | "menu">;
+export type SectionId =
+  | "projects"
+  | "experience"
+  | "achievements"
+  | "about"
+  | "skills"
+  | "contacts"
+  | "games"
+  | "settings"
+  | "resume";
+export type ModalSectionId = Exclude<SectionId, "projects">;
 type Section = {
   id: SectionId;
   label: string;

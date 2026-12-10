@@ -1,6 +1,7 @@
-﻿import type { SectionId } from "./sections";
+import { Experience } from "./Experience";
+import type { SectionId } from "../../shared/config/sections";
 import { Icon } from "../../shared/ui/Icon";
-import { experience, professionalAchievements, skillGroups } from "./profile";
+import { professionalAchievements, skillGroups } from "./profile";
 import "./profile.scss";
 
 function About() {
@@ -51,36 +52,6 @@ function Skills() {
   );
 }
 
-function Experience({ projects = false }: { projects?: boolean }) {
-  return (
-    <>
-      {projects && (
-        <p className="profile-lead">
-          Коммерческие проекты, над которыми я работала в командах.
-        </p>
-      )}
-      {experience.map((job) => (
-        <article className="profile-section" key={job.company}>
-          <p className="profile-meta">{projects ? job.company : job.period}</p>
-          <h3>{projects ? job.project : job.company}</h3>
-          {!projects && <p className="profile-role">Frontend-разработчик</p>}
-          <p>{job.description}</p>
-          <ul>
-            {job.contributions.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <ul className="skill-list" aria-label="Технологии">
-            {job.stack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
-    </>
-  );
-}
-
 function Education() {
   return (
     <section className="profile-section">
@@ -113,7 +84,6 @@ export function ProfileContent({ section }: { section: SectionId }) {
       {section === "about" && <About />}
       {section === "skills" && <Skills />}
       {section === "experience" && <Experience />}
-      {section === "projects" && <Experience projects />}
       {section === "achievements" &&
         professionalAchievements.map((item) => (
           <article className="profile-section" key={item.title}>
